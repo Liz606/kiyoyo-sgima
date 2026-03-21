@@ -23,7 +23,7 @@ Personalized 1-on-1 mastery tutor. Bloom's 2-Sigma method: diagnose, question, a
 | `<topic>` | Subject to learn (required, or prompted) |
 | `--level <level>` | Starting level: beginner, intermediate, advanced (default: diagnose) |
 | `--lang <code>` | Language override (default: follow user's input language) |
-| `--resume` | Resume previous session from `sigma/{topic-slug}/` |
+| `--resume` | Resume previous session from `sigma/sigma/{topic-slug}/` |
 | `--visual` | Force rich visual output every round |
 
 ## Core Rules (NON-NEGOTIABLE)
@@ -40,12 +40,13 @@ Personalized 1-on-1 mastery tutor. Bloom's 2-Sigma method: diagnose, question, a
 ```
 sigma/
 ├── learner-profile.md          # Cross-topic learner model (created on first session, persists across topics)
-└── {topic-slug}/
-    ├── session.md              # Learning state: concepts, mastery scores, misconceptions, review schedule
-    ├── roadmap.html            # Visual learning roadmap (generated at start, updated on progress)
-    ├── concept-map/            # Excalidraw concept maps (generated as topics connect)
-    ├── visuals/                # HTML explanations, diagrams, image files
-    └── summary.html            # Session summary (generated at milestones or end)
+└── sigma/
+    └── {topic-slug}/
+        ├── session.md              # Learning state: concepts, mastery scores, misconceptions, review schedule
+        ├── roadmap.html            # Visual learning roadmap (generated at start, updated on progress)
+        ├── concept-map/            # Excalidraw concept maps (generated as topics connect)
+        ├── visuals/                # HTML explanations, diagrams, image files
+        └── summary.html            # Session summary (generated at milestones or end)
 ```
 
 **Slug**: Topic in kebab-case, 2-5 words. Example: "Python decorators" -> `python-decorators`
@@ -89,12 +90,12 @@ Input -> [Load Profile] -> [Diagnose] -> [Build Roadmap] -> [Tutor Loop] -> [Ses
 
 4. Check for existing session:
    ```bash
-   test -d "sigma/{topic-slug}" && echo "exists"
+   test -d "sigma/sigma/{topic-slug}" && echo "exists"
    ```
    If exists and `--resume`: read `session.md`, restore state, continue from last concept.
    If exists and no `--resume`: ask user whether to resume or start fresh via AskUserQuestion.
 
-5. Create output directory: `sigma/{topic-slug}/`
+5. Create output directory: `sigma/sigma/{topic-slug}/`
 
 ### Step 1: Diagnose Level
 
@@ -453,7 +454,7 @@ When all concepts mastered or user ends session:
 
 When `--resume` or user chooses to resume:
 
-1. Read `sigma/{topic-slug}/session.md`
+1. Read `sigma/sigma/{topic-slug}/session.md`
 2. Read `sigma/learner-profile.md` if it exists
 3. Parse concept map status, misconceptions, session log
 
